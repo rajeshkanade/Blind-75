@@ -57,3 +57,53 @@ print(result)
 **Input:** `[0,3,7,2,5,8,4,6,0,1]`  
 **Output:** `9`  
 **Explanation:** The longest consecutive subsequence is `[0,1,2,3,4,5,6,7,8]` with length 9.
+
+
+
+# 2. Two Sum
+
+## Problem Description
+Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to the target. You may assume that each input has exactly one solution, and you cannot use the same element twice.
+
+## Solution
+
+### Approach
+1. Using dictonary to store the numbers and their index
+2. For every number, check if its diff exists in dictonary
+3. diff is calculated as target minus current number
+4. If diff exists, return the indices of both numbers
+5. If diff does not exist, add current number and its index to dictonary
+6. Continue until we find the pair
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(n)
+
+### Code
+
+```python
+class Solution: 
+    def two_sum(self , nums: list[int] , target: int) -> list[int] :
+        map = {}
+        for i in range(len(nums)) :
+            diff = target - nums[i]
+            if diff in map : 
+                return [map[diff], i]
+            
+            map[nums[i]] = i
+        
+        return [-1, -1 ]
+    
+
+nums = [2,7,11,15]
+target = 9
+sol = Solution()
+result = sol.two_sum(nums, target)
+print(result)
+            
+        
+```
+
+### Example
+**Input:** `nums = [2, 7, 11, 15]`, `target = 9`  
+**Output:** `[0, 1]`  
+**Explanation:** The numbers at indices 0 and 1 are 2 and 7, which add up to the target 9.

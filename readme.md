@@ -9,14 +9,14 @@ The Blind 75 is a collection of the most frequently asked LeetCode problems comp
 ## Repository Structure
 
 ### Java Solutions
-📁 **Path:** `d:\Blind 75\java\`
+📁 **[Java](./java/)**
 
 Contains all Blind 75 solutions implemented in Java with detailed explanations and example test cases.
 
 📄 **[View Java README](./java/readme.md)**
 
 ### Python Solutions
-📁 **Path:** `d:\Blind 75\python\`
+📁 **[python](./python/)** 
 
 Contains all Blind 75 solutions implemented in Python with detailed explanations and example test cases.
 
