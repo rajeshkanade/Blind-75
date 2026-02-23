@@ -52,7 +52,6 @@ result = sol.consequtive_sequence(nums)
 print(result)
 
 ```
-
 ### Example
 **Input:** `[0,3,7,2,5,8,4,6,0,1]`  
 **Output:** `9`  
