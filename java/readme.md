@@ -120,3 +120,60 @@ public class TwoSum {
 **Input:** `nums = [2, 7, 11, 15]`, `target = 9`  
 **Output:** `[0, 1]`  
 **Explanation:** The numbers at indices 0 and 1 are 2 and 7, which add up to the target 9.
+
+
+
+# 3. Longest Substring Without Repeating Characters
+
+## Problem Description
+Given a string `s`, find the length of the longest substring without repeating characters.
+
+## Solution
+
+### Approach
+1. Use a HashMap to store characters and their most recent index
+2. Use a sliding window with two pointers: `left` and `right`
+3. Expand the window by moving `right` pointer through the string
+4. If a character is found in the map, move `left` pointer to avoid duplicates
+5. Update the maximum length as we expand the window
+6. Return the maximum length found
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(min(m, n)) where m is character set size
+
+### Code
+
+```java
+import java.util.HashMap;
+
+class Solution {
+    public int lengthOfLongestSubstring(String s){
+        HashMap<Character, Integer> map = new HashMap<>();
+        int right = 0, left = 0, maxLength = 0;
+        while(right < s.length()){
+            if(map.containsKey(s.charAt(right))){
+                left = Math.max(left, map.get(s.charAt(right)) + 1);
+            }
+            map.put(s.charAt(right), right);
+            maxLength = Math.max(maxLength, right - left + 1);
+            right++;
+        }
+        return maxLength;
+    }
+}
+
+public class longestSubstringWithoutRepeatingCharacters {
+    public static void main(String[] args) {
+        String str = "abcabcbb";
+        Solution s = new Solution();
+        int longest = s.lengthOfLongestSubstring(str);
+        System.out.println("Length of the longest substring without repeating characters: " + longest);
+    }
+}
+```
+
+### Example
+**Input:** `"abcabcbb"`  
+**Output:** `3`  
+**Explanation:** The longest substring without repeating characters is `"abc"` with length 3.
+

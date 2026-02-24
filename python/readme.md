@@ -106,3 +106,55 @@ print(result)
 **Input:** `nums = [2, 7, 11, 15]`, `target = 9`  
 **Output:** `[0, 1]`  
 **Explanation:** The numbers at indices 0 and 1 are 2 and 7, which add up to the target 9.
+
+
+# 3. Longest Substring Without Repeating Characters
+
+## Problem Description
+Given a string `s`, find the length of the longest substring without repeating characters.
+
+## Solution
+
+### Approach
+1. Use a dic to store characters and their recent index
+2. Use a sliding window with two pointers: `left` and `right`
+3. Increase the window by moving `right` pointer through the string
+4. If a character is found in the map, move `left` pointer to avoid duplicates
+5. Update the maximum length as we expand the window
+6. Return the maximum length found
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(min(m, n)) where m is character set size
+
+### Code
+
+```python
+class Solution : 
+    def length_of_longest_substring(self, s : str) -> int : 
+        map  = {}
+        right = 0 
+        left = 0 
+        max_length = 0
+        while(right < len(s)) : 
+            if s[right] in map : 
+                left = max(left, map.get(s[right]) + 1)
+            map[s[right]] = right
+            max_length = max(max_length, right - left + 1)
+            right += 1
+        
+        return max_length
+    
+
+str = "abcabcbb"
+s = Solution()
+result = s.length_of_longest_substring(str)
+print("result:",result)
+
+
+```
+
+### Example
+**Input:** `"abcabcbb"`  
+**Output:** `3`  
+**Explanation:** The longest substring without repeating characters is `"abc"` with length 3.
+
