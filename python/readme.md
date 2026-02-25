@@ -158,3 +158,65 @@ print("result:",result)
 **Output:** `3`  
 **Explanation:** The longest substring without repeating characters is `"abc"` with length 3.
 
+
+
+# 4. Longest Palindromic Substring
+
+## Problem Description
+Given a string `s`, return the longest palindromic substring contained in `s`.  
+A palindrome reads the same forwards and backwards.
+
+## Solution
+
+### Approach
+1. For every possible centre of a palindrome (a character for odd length, or
+   between two characters for even length) expand left and right as long as
+   the characters are equal.
+2. Track the maximum length seen and the starting index of that palindrome.
+3. After examining all centres, extract and return the longest substring.
+
+A simpler (but less efficient) brute‑force variant generates all substrings and
+checks each with an `isPalindrome` helper.
+
+**Time Complexity:** O(n²)  
+**Space Complexity:** O(1) – only a few indices are stored.
+
+### Code
+
+```java
+class Solution: 
+    def longestPalindrome(self , s : str) -> str:
+        if not s : 
+            return ""
+        
+        left = 0 
+        right = 0
+        max_len = 0
+        dict : dict[int, str] = {}
+        while right < len(s):
+            sub_string = s[left:right + 1]
+            if(left < right and sub_string == sub_string[::-1]):
+                len = len(sub_string)
+                max_len = max(max_len, len)
+                dict[max_len] = sub_string
+                right += 1
+            if(right == len(s)) - 1: 
+                left += 1
+                right = left
+        
+        return dict[max_len]
+
+if __name__ == "__main__":
+    s = "babad"
+    print(Solution().longestPalindrome(s))
+
+
+```
+
+### Example
+**Input:** `"babad"`  
+**Output:** `"bab"` or `"aba"`
+**Explanation:** Both "bab" and "aba" are valid longest palindromic substrings of the input.
+
+
+

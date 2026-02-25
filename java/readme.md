@@ -131,9 +131,9 @@ Given a string `s`, find the length of the longest substring without repeating c
 ## Solution
 
 ### Approach
-1. Use a HashMap to store characters and their most recent index
+1. Use a HashMap to store characters and their recent index
 2. Use a sliding window with two pointers: `left` and `right`
-3. Expand the window by moving `right` pointer through the string
+3. Increase the window by moving `right` pointer through the string
 4. If a character is found in the map, move `left` pointer to avoid duplicates
 5. Update the maximum length as we expand the window
 6. Return the maximum length found
@@ -176,4 +176,81 @@ public class longestSubstringWithoutRepeatingCharacters {
 **Input:** `"abcabcbb"`  
 **Output:** `3`  
 **Explanation:** The longest substring without repeating characters is `"abc"` with length 3.
+
+
+
+# 4. Longest Palindromic Substring
+
+## Problem Description
+Given a string `s`, return the longest palindromic substring contained in `s`.  
+A palindrome reads the same forwards and backwards.
+
+## Solution
+
+### Approach
+1. For every possible centre of a palindrome (a character for odd length, or
+   between two characters for even length) expand left and right as long as
+   the characters are equal.
+2. Track the maximum length seen and the starting index of that palindrome.
+3. After examining all centres, extract and return the longest substring.
+
+A simpler (but less efficient) brute‑force variant generates all substrings and
+checks each with an `isPalindrome` helper.
+
+**Time Complexity:** O(n²)  
+**Space Complexity:** O(1) – only a few indices are stored.
+
+### Code
+
+```java
+import java.util.HashMap;
+
+class Solution {
+    public boolean isPalindrome(String s){
+        int left = 0 , right = s.length() - 1;
+        while(left < right) {
+            if(s.charAt(left) != s.charAt(right)){
+                return false;
+            }
+        }
+        return true;
+    }
+    public String longestPalindrome(String s){
+        int left = 0 , right = 0, maxLength = 0;
+        HashMap<Integer, String> map = new HashMap<>();
+        while(right < s.length()){
+            String substring = s.substring(left, right + 1);
+            if(left < right && isPalindrome(substring)){
+                int len = substring.length();
+                maxLength = Math.max(maxLength, len);
+                map.put(maxLength, substring);
+            }
+            right++;
+            if(right == s.length() - 1){
+                left++;
+                right = left;
+            }
+        }
+        return map.get(maxLength);
+    }
+}
+
+
+public class LongestPallindromicSubstring {
+
+        public static void main(String[] args) {
+            Solution solution = new Solution();
+            String s = "babad";
+            String result = solution.longestPalindrome(s);
+            System.out.println(result);
+        }
+}
+```
+
+### Example
+**Input:** `"babad"`  
+**Output:** `"bab"` or `"aba"`
+**Explanation:** Both "bab" and "aba" are valid longest palindromic substrings of the input.
+
+
 
