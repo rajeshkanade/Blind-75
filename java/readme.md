@@ -250,7 +250,7 @@ public class LongestPallindromicSubstring {
 ### Example
 **Input:** `"babad"`  
 **Output:** `"bab"` or `"aba"`
-**Explanation:** Both "bab" and "aba" are valid longest palindromic substrings of the input.
+**Explanation:** Both "bab" and "aba" are valid longest palindromic substrings of input.
 
 
 
